@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#193733;font:17px/1.85 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:720px;margin:auto;padding:28px 22px 70px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}header,small,footer{font-size:14px;color:#526862}header{border-bottom:1px solid #ccd5ca;padding-bottom:16px}b{color:#146556}#dots{display:flex;gap:5px}i{width:10px;height:10px;border-radius:50%;background:#d6dcd3}i.on{background:#167460}i.today{outline:2px solid #c36235;outline-offset:1px}article{margin-top:32px}label,.tag{color:#a34524;font:bold 13px/2 monospace;letter-spacing:1px}h1{font-size:clamp(30px,6vw,43px);line-height:1.22;letter-spacing:-1px;margin:12px 0 6px}h2{font-size:21px;margin:0 0 16px;color:#157160}p{margin:7px 0 22px}section{background:white;padding:22px;border-radius:16px;border:1px solid #e3e4da;margin:24px 0}section p:last-child{margin-bottom:0}button,textarea{font:inherit;border:1px solid #bfcfc6;border-radius:10px;padding:10px 15px;background:#fff;color:inherit}button{cursor:pointer}button:hover{border-color:#0a6759}button.answer{display:block;text-align:left;width:100%;margin:9px 0;font-size:16px}button.primary,.chosen{background:#14584e!important;color:white}textarea{width:100%;resize:vertical;margin:8px 0}footer{margin-top:28px}#feedback{color:#925023}nav{margin-top:15px;flex-wrap:wrap}button:disabled{opacity:.45;cursor:default}summary{cursor:pointer}details{margin-bottom:18px}
 </style>
-<main><header><b>工程師的產品筆記</b><select aria-label="????" id="pick" style="font:inherit;background:white;padding:6px;border-radius:8px"></select></header><article id="lesson"></article><footer>第一週 ／ 從球員比較工具學產品開發<br>進度與筆記保存在此瀏覽器。每天完成一課，隔天再開啟這份檔案。<br><span id="status"></span></footer></main>
+<main><header><b>工程師的產品筆記</b><select aria-label="選擇課程" id="pick" style="font:inherit;background:white;padding:6px;border-radius:8px"></select></header><article id="lesson"></article><footer>第一週 ／ 從球員比較工具學產品開發<br>進度與筆記保存在此瀏覽器。每天依台灣時間換課，七天一輪。筆記與作答不跨裝置同步。<br><span id="status"></span></footer></main>
 <script>
 const lessons=[
 ['Technical Debt','技術債','為了趕上開季，你把球員評分公式複製到兩個頁面。今天省下的時間，可能讓每次改規則都得修改兩處、測試兩次。這種設計讓未來的修改多付成本，就是技術債。','排 Sprint 時，怎麼說服團隊安排重構？','把額外工作講清楚。抽出共用公式要花 3 小時，每次改規則能省半小時。若每週改一次，約 6 週就能回收投入。若賽季結束就下架，先保留也可能合理。','哪個現象最能支持「這筆債該還了」？','每次改公式都漏改其中一頁','這段程式是三年前寫的',0,'反覆漏改已造成額外測試與修復成本。程式年齡本身無法告訴你維護成本。','下次改＿＿時，我又得＿＿，可以用＿＿減少重工。','技術債的「利息」在你的工作中長什麼樣？'],
@@ -25,7 +25,7 @@ let n=current()
 el('pick').onchange=e=>{n=Number(e.target.value);render()}
 function render(){
 const [name,cn,meaning,when,example,q,a,b,right,why,prompt]=lessons[n],done=!!s.done[n]
-el('pick').innerHTML=lessons.map((_,j)=>'<option value="'+j+'">'+(j===current()?'?? ? ':'')+'Day '+(j+1)+(s.done[j]?' ?':'')+'</option>').join('')
+el('pick').innerHTML=lessons.map((_,j)=>'<option value="'+j+'">'+(j===current()?'今天 · ':'')+'Day '+(j+1)+(s.done[j]?' ✓':'')+'</option>').join('')
 el('pick').value=n
 el('lesson').innerHTML=`
 <div class="tag">DAY 0${n+1} / 07　·　約 3 分鐘</div>
@@ -45,7 +45,7 @@ buttons.forEach((x,j)=>x.onclick=()=>{s.answers[n]=j;save();check(j)})
 if(s.answers[n]!=null)check(s.answers[n])
 el('prev').onclick=()=>{n--;render()}
 let next=el('next')
-next.textContent=!done?'??????? ?':n===current()?'????? ?':'????'
+next.textContent=!done?'完成今天的練習 ✓':n===current()?'本課已完成 ✓':'回到今天'
 next.disabled=done&&n===current()
 next.onclick=()=>{if(!done){if(s.answers[n]==null){el('feedback').textContent='先選一個答案，看看解析。';return}s.done[n]=date();save()}else n=current();render()}
 window.scrollTo(0,0)
@@ -53,3 +53,4 @@ window.scrollTo(0,0)
 render()
 let last=current();window.addEventListener('focus',()=>{if(last!==current()){n=last=current();render()}})
 </script></html>
+
