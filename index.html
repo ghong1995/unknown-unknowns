@@ -1,0 +1,55 @@
+﻿<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每天一題 · 工程師的產品筆記</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#193733;font:17px/1.85 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:720px;margin:auto;padding:28px 22px 70px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}header,small,footer{font-size:14px;color:#526862}header{border-bottom:1px solid #ccd5ca;padding-bottom:16px}b{color:#146556}#dots{display:flex;gap:5px}i{width:10px;height:10px;border-radius:50%;background:#d6dcd3}i.on{background:#167460}i.today{outline:2px solid #c36235;outline-offset:1px}article{margin-top:32px}label,.tag{color:#a34524;font:bold 13px/2 monospace;letter-spacing:1px}h1{font-size:clamp(30px,6vw,43px);line-height:1.22;letter-spacing:-1px;margin:12px 0 6px}h2{font-size:21px;margin:0 0 16px;color:#157160}p{margin:7px 0 22px}section{background:white;padding:22px;border-radius:16px;border:1px solid #e3e4da;margin:24px 0}section p:last-child{margin-bottom:0}button,textarea{font:inherit;border:1px solid #bfcfc6;border-radius:10px;padding:10px 15px;background:#fff;color:inherit}button{cursor:pointer}button:hover{border-color:#0a6759}button.answer{display:block;text-align:left;width:100%;margin:9px 0;font-size:16px}button.primary,.chosen{background:#14584e!important;color:white}textarea{width:100%;resize:vertical;margin:8px 0}footer{margin-top:28px}#feedback{color:#925023}nav{margin-top:15px;flex-wrap:wrap}button:disabled{opacity:.45;cursor:default}summary{cursor:pointer}details{margin-bottom:18px}
+</style>
+<main><header><b>工程師的產品筆記</b><select aria-label="????" id="pick" style="font:inherit;background:white;padding:6px;border-radius:8px"></select></header><article id="lesson"></article><footer>第一週 ／ 從球員比較工具學產品開發<br>進度與筆記保存在此瀏覽器。每天完成一課，隔天再開啟這份檔案。<br><span id="status"></span></footer></main>
+<script>
+const lessons=[
+['Technical Debt','技術債','為了趕上開季，你把球員評分公式複製到兩個頁面。今天省下的時間，可能讓每次改規則都得修改兩處、測試兩次。這種設計讓未來的修改多付成本，就是技術債。','排 Sprint 時，怎麼說服團隊安排重構？','把額外工作講清楚。抽出共用公式要花 3 小時，每次改規則能省半小時。若每週改一次，約 6 週就能回收投入。若賽季結束就下架，先保留也可能合理。','哪個現象最能支持「這筆債該還了」？','每次改公式都漏改其中一頁','這段程式是三年前寫的',0,'反覆漏改已造成額外測試與修復成本。程式年齡本身無法告訴你維護成本。','下次改＿＿時，我又得＿＿，可以用＿＿減少重工。','技術債的「利息」在你的工作中長什麼樣？'],
+['Jobs to Be Done','JTBD · 待完成的任務','使用者說「我想要球員排行榜」。JTBD 讓你追問他在什麼情境下，想取得什麼進展。排行榜是他想到的一種解法。','收到功能需求，準備開規格會議時','玩家說「開賽前只剩五分鐘，我想知道該派誰上場，避免先發球員臨時缺賽」。知道這點後，你可能會優先顯示傷停資訊，讓他少翻三個網站。','訪談時，哪句更容易找出真實情境？','如果有 AI 排行榜，你會用嗎？','上次決定先發時，你先查了什麼？',1,'回顧具體事件，比預測未來行為更容易找到限制、替代方案與困難。','當＿＿時，我想＿＿，好讓我能＿＿。','用一句話描述玩家的任務，能避開所有功能名稱嗎？'],
+['Value Proposition','價值主張','用客戶聽得懂的話說明，誰用了你的產品，能得到什麼好處，以及為何值得改用它。','寫首頁標題或向同事提案時','「整合三個資料來源」描述了工程成果。把它換成玩家的語言，就能寫成「開賽前，在同一頁比較兩位球員的傷停與近況，省去來回切換網站的時間」。','想驗證訪客是否理解價值，可以怎麼問？','看完首頁，你覺得它能幫你做什麼？','你覺得這個配色好看嗎？',0,'請對方用自己的話重述，就能發現你想傳達的好處和他實際讀到的差距。','我幫＿＿在＿＿時省下＿＿。','你能把一項技術特色翻譯成客戶能感受到的好處嗎？'],
+['Minimum Viable Product','MVP · 最小可行產品','用足以讓目標使用者體驗核心價值的版本，取得證據，決定是否繼續投入。最小的範圍取決於你想驗證什麼。','開始寫程式前，刪減第一版範圍時','你想知道玩家會不會在賽前反覆查比較表。先挑一個聯盟，每天手動更新一頁資料，讓五位玩家試一週，觀察他們是否主動回來。','哪件事會讓這個測試很難解讀？','沒有會員頭像','傷停資訊都在開賽後才更新',1,'資料過期會讓玩家無法做賽前決策。即使沒人回來，你也分不清是需求弱還是資料太晚。','我想驗證＿＿，只需先提供＿＿，觀察＿＿。','你的第一版必須保留哪個條件，才能測到真正的需求？'],
+['Distribution','分發通路','讓可能需要產品的人，在合適的時機接觸並開始使用它的途徑。網站上線只完成了其中一步。','準備找第一批試用者時','假設玩家每週都在聯盟群組討論先發。你可以徵得管理員同意，在討論串分享一份可直接使用的比較表，觀察有多少人接著比較自己的球員。','哪個數字更能判斷這個通路帶來合適的玩家？','從討論串進站並完成比較的人數','群組成立以來的總人數',0,'群組人數只能描述潛在規模。實際操作能提供通路與需求是否吻合的線索。','我的目標使用者會在＿＿尋找＿＿，我可以提供＿＿。','你的第一批使用者現在聚在哪裡？'],
+['Conversion Rate','轉換率','在一群有機會完成某個動作的人當中，實際完成的人占多少。計算前先定義對象、動作與時間。','分析首頁改版成效或排查註冊流程時','昨天有 100 位新訪客，其中 40 位開始選球員，20 位當天完成比較。從進站到完成的轉換率是 20%。只看開始選球員的人，則是 20 ÷ 40，也就是 50%。','想改善選完球員到看到結果的流程，該追哪個比例？','20%','50%',1,'分母要對應你要改善的起點。用全部訪客當分母，還會混入首頁是否吸引人的影響。','在＿＿期間，完成＿＿的人數 ÷ 進入＿＿的人數。','昨天的兩個轉換率為什麼都對？'],
+['Retention Rate','留存率','追蹤同一批使用者，看看經過一段時間後，還有多少人回來做有價值的事。觀察間隔要符合自然使用頻率。','想知道這個 Side Project 值不值得繼續投入時','上週首次完成比較的 20 人中，本週有 8 人再次完成比較，這批人的次週留存率就是 40%。若玩家每週才排一次陣容，隔天沒回來很正常。','本週又有 30 位新玩家加入，上週那批人的次週留存率會變嗎？','不變，仍然是 40%','會，分母要加上 30 人',0,'追蹤的是上週那 20 人。新玩家另成一批。樣本還小，可以先問回來和沒回來的人各自遇到了什麼。','我會追蹤首次＿＿的人，在＿＿後是否再次＿＿。','為什麼新增使用者變多，留存率仍可能下降？']
+]
+const el=id=>document.getElementById(id),key='dailyProduct-v1',date=()=>new Date().toDateString()
+let s={done:[],notes:[],answers:[]}
+try{Object.assign(s,JSON.parse(localStorage.getItem(key)))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{el('status').textContent='瀏覽器無法儲存，請另行複製筆記。'}}
+
+const current=()=>((Math.floor((Date.now()+28800000-Date.UTC(2027,0,1))/86400000)%7)+7)%7
+let n=current()
+el('pick').onchange=e=>{n=Number(e.target.value);render()}
+function render(){
+const [name,cn,meaning,when,example,q,a,b,right,why,prompt]=lessons[n],done=!!s.done[n]
+el('pick').innerHTML=lessons.map((_,j)=>'<option value="'+j+'">'+(j===current()?'?? ? ':'')+'Day '+(j+1)+(s.done[j]?' ?':'')+'</option>').join('')
+el('pick').value=n
+el('lesson').innerHTML=`
+<div class="tag">DAY 0${n+1} / 07　·　約 3 分鐘</div>
+<h1>${name}</h1><h2>${cn}</h2>
+${n?'<details><summary>先回想上一課</summary>'+lessons[n-1][11]+'</details>':''}
+<p>${meaning}</p><section><label>什麼時候用</label><p><strong>${when}</strong></p><p>${example}</p></section>
+<label>換你判斷</label><p>${q}</p>
+<button class="answer">${a}</button><button class="answer">${b}</button>
+<p id="feedback" role="status"></p>
+<label for="note">套用到你的工作 · 選填</label><textarea rows="3" id="note" placeholder="${prompt}"></textarea>
+<nav><button id="prev" ${n?'':'disabled'}>← 複習前一課</button><button class="primary" id="next"></button></nav>`
+el('note').value=s.notes[n]||''
+el('note').oninput=e=>{s.notes[n]=e.target.value;save()}
+const buttons=[...document.querySelectorAll('.answer')]
+function check(j){buttons.forEach((x,k)=>x.classList.toggle('chosen',j===k));el('feedback').textContent=(right===j?'答對了。':'再想一下。')+why}
+buttons.forEach((x,j)=>x.onclick=()=>{s.answers[n]=j;save();check(j)})
+if(s.answers[n]!=null)check(s.answers[n])
+el('prev').onclick=()=>{n--;render()}
+let next=el('next')
+next.textContent=!done?'??????? ?':n===current()?'????? ?':'????'
+next.disabled=done&&n===current()
+next.onclick=()=>{if(!done){if(s.answers[n]==null){el('feedback').textContent='先選一個答案，看看解析。';return}s.done[n]=date();save()}else n=current();render()}
+window.scrollTo(0,0)
+}
+render()
+let last=current();window.addEventListener('focus',()=>{if(last!==current()){n=last=current();render()}})
+</script></html>
