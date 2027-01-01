@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Design 練習 · 工程師的產品筆記</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><b>System Design 練習</b><a href="./index.html">← 每日一題</a></header>
+  <div class="track"><span id="stats"></span><button id="review">複習錯題</button></div>
+  <progress id="bar" aria-label="已答對"></progress>
+  <select id="topic" aria-label="選擇練習"></select>
+  <p role="alert" id="status"></p>
+  <article id="lesson"></article>
+  <details>
+    <summary>專案實作 · CSV 交易匯入</summary>
+    <p id="brief"></p>
+    <label for="doc">本階段的設計筆記</label>
+    <textarea id="doc" rows="6" placeholder="需求與限制、方案與代價、失敗時的行為、測試與證據"></textarea>
+  </details>
+  <details>
+    <summary>AI Code Review · 重複匯入</summary>
+    <p>同帳號、同來源交易 ID 只許入帳一次。兩個 worker 同時執行這段程式，會發生什麼事？</p>
+    <pre style="overflow:auto"><code>if (!await exists(account, id)) {
+  await insert(account, id, amount)
+}
+return "成功"</code></pre>
+    <label for="audit">出錯順序、修正方式與測試</label>
+    <textarea id="audit" rows="4" placeholder="當 A 和 B 同時……"></textarea>
+    <details>
+      <summary>對照驗收條件</summary>
+      <p>讓 A 和 B 都先查到空值，再放行兩次寫入。檢查 DB 是否只有一列，餘額是否只增加一次。</p>
+      <p>用 (account, id) 唯一約束，將新增與餘額更新包在同一筆 transaction。重送相同資料應回傳原結果，金額不同則回報衝突。再測試提交後斷線重送。</p>
+    </details>
+  </details>
+  <details>
+    <summary>記下新遇到的詞</summary>
+    <textarea id="inbox" aria-label="新遇到的詞" placeholder="在哪裡遇到？哪一句聽不懂？"></textarea>
+  </details>
+  <details>
+    <summary>匯入 unknowns.md 自評</summary>
+    <p>讀取「現在」欄，只提高自評。檔案留在裝置上。</p>
+    <input type="file" accept=".md" id="import" aria-label="匯入 unknowns.md" style="max-width:100%">
+    <p id="result" role="status"></p>
+  </details>
+  <button id="export">匯出練習與設計筆記 .md</button>
+  <footer>自評和筆記只存在此瀏覽器。匯出後可自行備份。<br>
+  延伸閱讀 · <a href="https://designed-to-scale.vercel.app/?lang=zh-Hant">Designed to Scale</a> ／ <a href="https://loadsketch.mclee.dev/">loadsketch</a></footer>
+</main>
+<script src="design.js"></script>
+<script src="practice.js"></script>
+</html>

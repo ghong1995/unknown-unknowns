@@ -1,0 +1,46 @@
+
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ee;color:#193733;font:17px/1.85 system-ui,"Microsoft JhengHei",sans-serif}
+main{max-width:720px;margin:auto;padding:28px 22px 70px}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header,small,footer{font-size:14px;color:#526862}
+header{border-bottom:1px solid #ccd5ca;padding-bottom:16px}
+b{color:#146556}
+#dots{display:flex;gap:5px}
+i{width:10px;height:10px;border-radius:50%;background:#d6dcd3}
+i.on{background:#167460}
+i.today{outline:2px solid #c36235;outline-offset:1px}
+article{margin-top:32px}
+label,.tag{color:#a34524;font:bold 13px/2 monospace;letter-spacing:1px}
+h1{font-size:clamp(30px,6vw,43px);line-height:1.22;letter-spacing:-1px;margin:12px 0 6px}
+h2{font-size:21px;margin:0 0 16px;color:#157160}
+p{margin:7px 0 22px}
+section{background:white;padding:22px;border-radius:16px;border:1px solid #e3e4da;margin:24px 0}
+section p:last-child{margin-bottom:0}
+button,textarea{font:inherit;border:1px solid #bfcfc6;border-radius:10px;padding:10px 15px;background:#fff;color:inherit}
+button{cursor:pointer}
+button:hover{border-color:#0a6759}
+button.answer{display:block;text-align:left;width:100%;margin:9px 0;font-size:16px}
+button.primary,.chosen{background:#14584e!important;color:white}
+textarea{width:100%;resize:vertical;margin:8px 0}
+footer{margin-top:28px}
+#feedback{color:#925023}
+nav{margin-top:15px;flex-wrap:wrap}
+button:disabled{opacity:.45;cursor:default}
+summary{cursor:pointer}
+details{margin-bottom:18px}
+
+
+a{color:#146556}
+.track{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:15px}
+.track a{font-weight:700;text-underline-offset:4px}
+select{max-width:100%;font:inherit;padding:6px;border:1px solid #bfcfc6;border-radius:8px;background:white;color:inherit}
+progress{width:100%;accent-color:#146556;height:10px}
+#topic{width:100%}
+#lesson h1{overflow-wrap:anywhere}
+[aria-pressed=true]{background:#14584e;color:white}
+fieldset{border:0;padding:0;margin:12px 0}
+fieldset button{font-size:14px;padding:7px}
+summary{color:#146556;font-weight:bold}
+#status{color:#923e21}
+@media(max-width:460px){header{flex-wrap:wrap}main{padding:18px 16px}section{padding:16px}}
